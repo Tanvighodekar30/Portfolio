@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanvi Ghodekar | Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- ====== Embedded style (you can extract to style.css) ====== -->
+  <style>
+    html { scroll-behavior: smooth; }
+    :root{
+      --primary: #0d6efd;
+      --bg: #f8f9fa;
+      --dark-bg: #121212;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: #111;
+      transition: background 0.3s, color 0.3s;
+      padding-top: 66px; /* space for fixed navbar */
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #343a40;
+    }
+    .navbar .nav-link { color: #fff !important; }
+    .navbar .navbar-brand { color: #fff; }
+
+    /* Hero Section (same layout as you requested)
+       Name is fixed; profession line will use typing animation */
+    #home {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+                  url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: white;
+      height: calc(100vh - 66px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 15px;
+    }
+    #home h1 { font-size: 2.6rem; font-weight: 700; margin-bottom: 0.4rem; }
+    #home p { font-size: 1.15rem; margin-bottom: 1rem; }
+
+    /* About */
+    #about img.profile {
+      border-radius: 0px;
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+/* ✅ Education section text visible */
+#education, 
+#education .card, 
+#education h2, 
+#education h5, 
+#education p {
+  color: #ffffff !important;
+  text-align: center;
+}
+
+
+    /* Skills */
+    .progress { height: 18px; }
+
+    /* Projects */
+    .project-card img { height: 200px; object-fit: cover; transition: transform .3s ease; filter: brightness(0.65); }
+.project-card .card-body { background: rgba(0,0,0,0.45); color: #fff; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+.project-card:hover img { transform: scale(1.03); filter: brightness(0.6); }
+
+    /* Contact */
+    
+#contact {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.glass-card {
+  margin: auto;
+}
+ }
+
+    #footer { background: #212529; color: #bbb; padding: 12px 0; text-align: center; }
+
+    /* Scroll to Top button */
+    #topBtn { display: none; position: fixed; bottom: 28px; right: 28px; z-index:1000; border:none; padding:12px; border-radius: 0px; background:var(--primary); color:#fff; }
+
+    /* Dark mode helpers */
+    .dark-mode { background: var(--dark-bg) !important; color: #e7e7e7 !important; }
+    .dark-mode .card { background: #1f1f1f; color: #e7e7e7; }
+    .dark-mode .navbar { background: #000 !important; }
+    .dark-mode #contact { background: #000 !important; }
+    .dark-mode footer { background: #000 !important; color: #ddd; }
+
+    /* Responsive tweaks */
+    @media (max-width: 576px) {
+      #home h1 { font-size: 1.8rem; }
+      #home p { font-size: 1rem; }
+    }
+  
+
+/* ===== Global Dark Theme Update (Merged) ===== */
+body {
+  background-color: #070b16;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+}
+
+section {
+  padding: 80px 0;
+}
+
+/* Buttons Global */
+button, .btn, .contact-btn {
+  background: linear-gradient(90deg, #ff0099, #00dbde);
+  border-radius: 30px;
+  padding: 10px 30px;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+button:hover, .btn:hover, .contact-btn:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+/* Cards (Projects / Skills / Education) */
+.card, .skill-box, .project-box, .education-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  color: #00ffc3;
+}
+
+/* Input + Textarea fields global glassmorphism */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  color: #fff;
+}
+
+/* Square Profile Image */
+.profile-img {
+  border-radius: 0px !important;
+  width: 350px;
+  height: 350px;
+  object-fit: cover;
+  border: 3px solid #00ffc3;
+  box-shadow: 0 0 20px rgba(0, 255, 195, 0.4);
+}
+
+
+
+/* ===== NAVBAR UPDATED TO DARK + ANIMATION ===== */
+nav {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 999;
+  transition: 0.4s ease-in-out;
+}
+nav.scrolled {
+  background: rgba(0, 0, 0, 0.85);
+}
+nav a {
+  color: #fff !important;
+  position: relative;
+  transition: 0.3s;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #00ffc3;
+  transition: width 0.3s;
+}
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.9s ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ===== Additional Readability Fixes ===== */
+
+/* Skills & Education readability */
+#skills, #education { color: #fff; }
+#skills .progress { background: rgba(255,255,255,0.06); }
+#skills .progress-bar { color: #fff; }
+
+/* Project buttons and links contrast */
+.card .btn-outline-primary { border-color: rgba(255,255,255,0.18); color: #fff; }
+
+/* Make sure section backgrounds are not accidentally light */
+.bg-light { background-color: transparent !important; }
+
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Tanvi Ghodekar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="text-white"><i class="fas fa-bars"></i></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <button id="themeToggle" class="btn btn-outline-light btn-sm ms-3" title="Toggle dark/light">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero (same as earlier design) -->
+  <section id="home" role="region" aria-label="home">
+    <div>
+      <h1>Hello, I'm <span class="text-primary">Tanvi Ghodekar</span></h1>
+      <p><span id="typed"></span></p>
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+<a href="C:\Users\Shree Sai\Downloads\TanviMahendraGhodekarResume.pdf" class="btn btn-primary">Get Resume</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-5 text-center">
+    <div class="container">
+      <h2 class="mb-4">About Me</h2>
+      <!-- If you want to use a local photo, replace the src with "images/profile.jpg" and upload that file. -->
+      <img src="WhatsApp Image 2025-09-17 at 22.22.48_fe786e69.jpg" onerror="this.onerror=null;this.src='https://i.pravatar.cc/300?img=47'" alt="Tanvi Ghodekar" class="profile">
+      <p>
+Hi! I'm <strong>Tanvi Ghodekar</strong>, a passionate and creative web developer who loves turning ideas into stylish and functional websites.
+I enjoy working on front‑end development, designing user‑focused interfaces, and adding smooth animations that make websites feel alive.
+</p>
+<p>
+I believe learning never stops — every new project teaches me something new and helps me grow. My goal is to build digital experiences that
+are not only visually appealing but also fast, responsive, and easy to use. I enjoy challenges, exploring new technologies, and continuously
+improving my skills.
+</p>
+<p>
+When I’m not coding, you’ll find me exploring UI/UX designs, learning new tools, or planning new creative projects.
+</p>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="py-5 reveal text-center">
+    <div class="container">
+      <h2 class="mb-4">Education</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="card shadow-sm p-4 mb-3">
+            <h5 class="fw-bold">MSc in Computer Science (Pursuing)</h5>
+            <p>SPPU | 2025 – Present</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card shadow-sm p-4 mb-3">
+            <h5 class="fw-bold">BSc Computer Science</h5>
+            <p>Completed | 2025-April</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-5 reveal">
+    <div class="container">
+      <h2 class="text-center mb-4">Skills</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <p>HTML</p>
+          <div class="progress mb-3"><div class="progress-bar bg-primary" style="width:90%">90%</div></div>
+
+          <p>CSS</p>
+          <div class="progress mb-3"><div class="progress-bar bg-success" style="width:85%">85%</div></div>
+        </div>
+
+        <div class="col-md-6">
+          <p>JavaScript</p>
+          <div class="progress mb-3"><div class="progress-bar bg-warning" style="width:70%">75%</div></div>
+
+          <p>Bootstrap</p>
+          <div class="progress mb-3"><div class="progress-bar bg-info" style="width:80%">80%</div></div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <strong>Other:</strong> Python, SQL,Javascript.
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-5 reveal">
+    <div class="container">
+      <h2 class="text-center mb-4">Projects</h2>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="card project-card shadow-sm">
+            <img src="C:\Users\Shree Sai\OneDrive\Desktop\tanvi\Gym Website\home-img.png" class="card-img-top" alt="GYM project">
+            <div class="card-body">
+              <h5 class="card-title">Gym Website</h5>
+              <p class="card-text">A personal portfolio designed using HTML, CSS, and JavaScript. (Demo / GitHub link can be added)</p>
+            <a class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#project1Modal">
+  View Project Detail
+</a>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card project-card shadow-sm">
+            <img src="https://www.investopedia.com/thmb/kZp7lYi4-3kV3w9EqVHoFjX3f3U=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/buying-your-first-investment-property-top-10-tips.asp-ADD-Color-074cf6b2f8434f4fbc8d94edeb361cd6.jpg" class="card-img-top" alt="House Rental System">
+            <div class="card-body">
+              <h5 class="card-title">House Rental System</h5>
+              <p class="card-text">Web application for renting houses. Built with PHP and SQL for backend and responsive frontend.</p>
+             <a class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#project2Modal">
+  View Project Detail
+</a>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card project-card shadow-sm">
+            <img src="https://media.istockphoto.com/id/1429541180/photo/appointment-consulting-doctor-visit-on-mobile-app-at-home-telemedicine.jpg?s=612x612&w=0&k=20&c=TcOB5dbcnDZbf2s_3tuL-Mlwat1PIcwjpky-KCvARcA=" class="card-img-top" alt="Online Clinic Portal">
+            <div class="card-body">
+              <h5 class="card-title">Online Clinic Portal</h5>
+              <p class="card-text">Appointment booking system with patient registration and scheduling features.</p>
+              <a class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#project3Modal">
+  View Project Detail
+</a>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+<section id="contact" class="container py-5 text-center">
+
+     <div class="glass-right">
+      <h3>Let's Connect</h3>
+      <p><i class="fas fa-envelope"></i> tanvighodekar@gmail.com</p>
+      <p><i class="fas fa-phone"></i> +91 8208284126</p>
+      <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</p>
+
+      <div class="contact-icons">
+        <a href="https://github.com/Tanvighodekar30/desktop-tutorial.git"><i class="fab fa-github"></i></a>
+
+        <a href="https://www.linkedin.com/in/tanvi-ghodekar-5102162aa"><i class="fab fa-linkedin"></i></a>
+        
+        
+      </div>
+    </div>
+  </div>
+<!-- CONTACT SECTION END -->
+
+  <footer>
+    <p>© 2025 Tanvi Ghodekar | All Rights Reserved.</p>
+  </footer>
+<!-- ===== MODALS ===== -->
+<div class="modal fade" id="project1Modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="background:#0b0f19; color:white;">
+      <div class="modal-header">
+        <h5>Portfolio Website</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+
+        <p>Responsive portfolio website built with animations and dark mode toggle.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="project2Modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="background:#0b0f19; color:white;">
+      <div class="modal-header">
+        <h5>House Rental System</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+   
+        <p>A web application where users can search available rental houses, view details, and contact owners. Admin can manage property listings, tenants, and rental records. Designed with PHP + MySQL backend and a clear interface for both tenants and admins.
+Allows users to search, book and manage rental properties.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="project3Modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="background:#0b0f19; color:white;">
+      <div class="modal-header">
+        <h5>Online Clinic Portal</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        
+        <p>— A system where patients can book appointments and select available doctors based on specialization. Doctors can manage their schedules, and admins can control bookings and clinic operations. Built using PHP, SQL, and Bootstrap. Book appointments and manage queue.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <button id="topBtn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- ====== Embedded scripts (you can extract to script.js) ====== -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script>
+    // Typing animation for the profession line (Option A)
+    var typed = new Typed('#typed', {
+      strings: ['I am a Web Designer', 'I build responsive websites','Thank You For Visiting !'],
+      typeSpeed: 55,
+      backSpeed: 35,
+      loop: true
+    });
+
+    // Dark/Light mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', function(){
+      document.body.classList.toggle('dark-mode');
+      // toggle icon
+      const icon = this.querySelector('i');
+      if(icon) icon.classList.toggle('fa-sun');
+    });
+
+    // Smooth collapse on nav link click (mobile)
+    $('.nav-link').on('click', function(){ $('.navbar-collapse').collapse('hide'); });
+
+    // Scroll-to-top button
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', function(){
+      if(document.documentElement.scrollTop > 120) topBtn.style.display = 'block';
+      else topBtn.style.display = 'none';
+    });
+    topBtn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  </script>
+<script>
+// Navbar Scroll Shadow Effect
+window.addEventListener("scroll", function () {
+  const nav = document.querySelector("nav");
+  nav.classList.toggle("scrolled", window.scrollY > 20);
+});
+
+// Scroll Reveal Animation
+const reveals = document.querySelectorAll(".reveal");
+function revealSections() {
+  for (let i = 0; i < reveals.length; i++) {
+    const windowHeight = window.innerHeight;
+    const elementTop = reveals[i].getBoundingClientRect().top;
+    const elementVisible = 120;
+
+    if (elementTop < windowHeight - elementVisible) {
+      reveals[i].classList.add("active");
+    }
+  }
+}
+window.addEventListener("scroll", revealSections);
+
+</script>
+</body>
+</html>
